@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        #container {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 90%;
+        }
+        h1 {
+            color: #d63384;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 10;
+        }
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+        #message {
+            display: none;
+            font-size: 1.8rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .grow-anim {
+            animation: pulse 0.5s ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(var(--prev-scale)); }
+            50% { transform: scale(calc(var(--curr-scale) + 0.1)); }
+            100% { transform: scale(var(--curr-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="main-content">
+            <h1 id="question">Will you be my valentines Lovey?</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="handleYes()">YES</button>
+                <button id="noBtn" onclick="handleNo()">NO</button>
+            </div>
+        </div>
+        <div id="message">
+            YEYYYY, I LOVEEE YOUU ALWAYSSS LOVEYYY! ❤️🌸✨
+        </div>
+    </div>
+    <script>
+        let yesScale = 1;
+        let noScale = 1;
+        let clickCount = 0;
+        function handleNo() {
+            clickCount++;
+            
+            if (clickCount >= 10) {
+                document.getElementById('noBtn').style.display = 'none';
+            } else {
+                noScale -= 0.1;
+                document.getElementById('noBtn').style.transform = `scale(${noScale})`;
+            }
+
+            let prevScale = yesScale;
+            yesScale += 0.5;
+            const yesBtn = document.getElementById('yesBtn');
+            
+            yesBtn.style.setProperty('--prev-scale', prevScale);
+            yesBtn.style.setProperty('--curr-scale', yesScale);
+            yesBtn.style.transform = `scale(${yesScale})`;
+            
+            yesBtn.classList.remove('grow-anim');
+            void yesBtn.offsetWidth; 
+            yesBtn.classList.add('grow-anim');
+        }
+
+        function handleYes() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
